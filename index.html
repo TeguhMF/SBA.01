@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBA ASBES BAJA & PLAFON PVC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-placeholder">
+                        <img src="SBA.jpg" alt="Logo Toko" class="store-logo">
+                    </div>
+                    <div class="store-info">
+                        <h1>SBA ASBES BAJA & PLAFON PVC</h1>
+                        <p>JL. Raya Tenjo - Jasinga Kp. Tanjung Mesjid Rt 005/003 Ds. Bojong Kec. Tenjo Kab. Bogor Jawa barat 16370</p>
+                        <p>TLP/WA: 0878-4945-6328</p>
+                    </div>
+                </div>
+                <button id="theme-toggle" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>Data Transaksi</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal</label>
+                        <input type="date" id="tanggal" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="no-transaksi">No. Transaksi</label>
+                        <input type="text" id="no-transaksi" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="nama-penerima">Nama Penerima</label>
+                        <input type="text" id="nama-penerima" value="">
+                    </div>
+                    <div class="form-group">
+                        <label for="no-hp">No. HP</label>
+                        <input type="text" id="no-hp" value="">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="alamat">Alamat</label>
+                        <input type="text" id="alamat" value="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Daftar Barang</h2>
+                <div class="table-container">
+                    <table id="items-table">
+                        <thead>
+                            <tr>
+                                <th>NO</th>
+                                <th>NAMA BARANG</th>
+                                <th>BANYAK</th>
+                                <th>JENIS</th>
+                                <th>HARGA (Rp)</th>
+                                <th>TOTAL (Rp)</th>
+                                <th>HAPUS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><input type="text" value=""></td>
+                                <td><input type="number" value="" class="quantity"></td>
+                                <td><input type="text" value="" class="jenis"></td>
+                                <td><input type="text" value="" class="price"></td>
+                                <td class="total">0</td>
+                                <td><button class="delete-btn"><i class="fas fa-trash"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><input type="text" value=""></td>
+                                <td><input type="number" value="" class="quantity"></td>
+                                <td><input type="text" value="" class="jenis"></td>
+                                <td><input type="text" value="" class="price"></td>
+                                <td class="total">0</td>
+                                <td><button class="delete-btn"><i class="fas fa-trash"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button id="add-item" class="btn-secondary">
+                    <i class="fas fa-plus"></i> Tambah Barang
+                </button>
+            </div>
+
+            <div class="card summary">
+                <h2>Total Transaksi</h2>
+                <div class="total-amount">
+                    <span>Total:</span>
+                    <span id="grand-total">0</span>
+                </div>
+                <div class="action-buttons">
+                    <button id="reset-btn" class="btn-danger">
+                        <i class="fas fa-trash"></i> Reset
+                    </button>
+                    <button id="print-btn" class="btn-primary">
+                        <i class="fas fa-print"></i> Cetak Struk
+                    </button>
+                    <button id="export-pdf" class="btn-success">
+                        <i class="fas fa-file-pdf"></i> Export PDF
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <div class="receipt" id="receipt">
+            <div class="receipt-content">
+                <div class="receipt-header">
+                    <h2>SBA ASBES BAJA & PLAFON PVC</h2>
+                    <p>JL. Raya Tenji - Jasinga Kp. Tanjung Mesjid Rt 005/003 Ds. Bojong Kec. Tenjo Kab. Bogor Jawa barat 16370</p>
+                    <p>TIP/WA: 0878-4945-6328</p>
+                </div>
+                <div class="receipt-info">
+                    <div class="info-row">
+                        <span>Tanggal:</span>
+                        <span id="receipt-tanggal">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span>No:</span>
+                        <span id="receipt-no">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Nama Penerima:</span>
+                        <span id="receipt-penerima"></span>
+                    </div>
+                    <div class="info-row">
+                        <span>No HP:</span>
+                        <span id="receipt-hp">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Alamat:</span>
+                        <span id="receipt-alamat"></span>
+                    </div>
+                </div>
+                <table class="receipt-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>NAMA BARANG</th>
+                            <th>BANYAK</th>
+                            <th>JENIS</th>
+                            <th>HARGA</th>
+                            <th>TOTAL</th>
+                        </tr>
+                    </thead>
+                    <tbody id="receipt-items">
+                        <div>
+                        </div>
+                                </main>
+                                    </div>
+                                        <table class="receipt-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>NO</th>
+                                                    <th>NAMA BARANG</th>
+                                                    <th>BANYAK</th>
+                                                    <th>JENIS</th>
+                                                    <th>HARGA</th>
+                                                    <th>TOTAL</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="receipt-items">
+                                                <!-- Items will be populated here -->
+                                            </tbody>
+                                        </table>
+                                        <div class="receipt-total">
+                                            <h3>TOTAL: Rp <span id="receipt-grand-total">0</span></h3>
+                                        </div>
+                                        <div class="receipt-footer">
+                                            <div class="signature">
+                                                <div>
+                                                    <p>Penerima</p>
+                                                    <div class="signature-line"></div>
+                                                </div>
+                                                <div>
+                                                    <p>Pengirim</p>
+                                                    <div class="signature-line"></div>
+                                                </div>
+                                            </div>
+                                            <p class="bank-info">No Rekening: BCA 8880369611</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>  
+                      </div>
+                 </div>
+            </div>
+      </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
